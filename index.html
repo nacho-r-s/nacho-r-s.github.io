@@ -496,6 +496,14 @@ class Component extends DCLogic {
   document.querySelectorAll('.media').forEach(function (m) { io.observe(m); });
 })();
 
+
+// live "time in role" for entries with data-since="YYYY-MM" (counted like LinkedIn: both months included)
+document.querySelectorAll('[data-since]').forEach(function (el) {
+  var p = el.getAttribute('data-since').split('-'), now = new Date();
+  var m = (now.getFullYear() - +p[0]) * 12 + (now.getMonth() + 1 - +p[1]) + 1;
+  var y = Math.floor(m / 12), r = m % 12;
+  el.textContent = (y ? y + (y === 1 ? ' yr' : ' yrs') : '') + (y && r ? ' ' : '') + (r ? r + ' mo' : '');
+});
 </script>
 </body>
 </html>
