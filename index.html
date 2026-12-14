@@ -29,7 +29,7 @@ a{color:#4FD1C5}a:hover{color:#81E6D9}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
 .media .ready{opacity:1}
 .pc[hidden]{display:none}
-.media iframe{position:absolute;top:50%;left:50%;width:130%;height:130%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .6s}
+.media iframe{position:absolute;top:50%;left:50%;width:130%;height:130%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .35s}
 .media iframe.ready{opacity:1}
 .pill:focus-visible,.tl:focus-visible,.pl:focus-visible{outline:2px solid #4FD1C5;outline-offset:3px}
 @media (max-width:640px){.hero-name{font-size:44px !important}}
@@ -478,7 +478,8 @@ class Component extends DCLogic {
       var box = document.createElement('div');
       box.className = 'yt';
       m.appendChild(box);
-      var len = +(m.getAttribute('data-len') || 7), start = m.getAttribute('data-start'), from = 0, timer = null;
+      var len = +(m.getAttribute('data-len') || 9), start = m.getAttribute('data-start'), from = 0, timer = null, jumping = false;
+      function frame() { return m.querySelector('iframe'); }
       var pl = new YT.Player(box, {
         videoId: id, width: '100%', height: '100%',
         playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, playsinline: 1, rel: 0, iv_load_policy: 3, cc_load_policy: 0 },
@@ -488,11 +489,11 @@ class Component extends DCLogic {
             from = start !== null ? +start : Math.max(0, Math.round(d * 0.3));
             if (from + len > d) from = Math.max(0, d - len - 1);
             e.target.mute(); e.target.seekTo(from, true); e.target.playVideo();
-            timer = setInterval(function () { try { if (pl.getCurrentTime() >= from + len) pl.seekTo(from, true); } catch (x) {} }, 200);
+            timer = setInterval(function () { try { if (!jumping && pl.getCurrentTime() >= from + len) { jumping = true; var f = frame(); if (f) f.classList.remove('ready'); setTimeout(function () { pl.seekTo(from, true); pl.playVideo(); }, 450); } } catch (x) {} }, 150);
           },
           onStateChange: function (e) {
-            if (e.data === 1) { var f = m.querySelector('iframe'); if (f) setTimeout(function () { f.classList.add('ready'); }, 400); }
-            if (e.data === 0) { pl.seekTo(from, true); pl.playVideo(); }
+            if (e.data === 1) { setTimeout(function () { var f = frame(); if (f && pl.getPlayerState && pl.getPlayerState() === 1) { f.classList.add('ready'); jumping = false; } }, 1600); }
+            if (e.data === 0) { jumping = true; var f = frame(); if (f) f.classList.remove('ready'); pl.seekTo(from, true); pl.playVideo(); }
           }
         }
       });
