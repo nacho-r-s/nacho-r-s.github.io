@@ -29,6 +29,8 @@ a{color:#4FD1C5}a:hover{color:#81E6D9}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
 .media .ready{opacity:1}
 .pc[hidden]{display:none}
+.media iframe{position:absolute;top:50%;left:50%;width:120%;height:120%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .6s}
+.media iframe.ready{opacity:1}
 .pill:focus-visible,.tl:focus-visible,.pl:focus-visible{outline:2px solid #4FD1C5;outline-offset:3px}
 @media (max-width:640px){.hero-name{font-size:44px !important}}
 </style>
@@ -43,7 +45,7 @@ a{color:#4FD1C5}a:hover{color:#81E6D9}
 <header style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <figure style="flex: 0 1 220px; margin: 0; display: flex; flex-direction: column; gap: 10px">
 <img src="assets/photo.webp" alt="Portrait of Nacho Rodrigo Sanmartin" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block">
-<figcaption style="font-family: 'DM Mono', monospace; font-size: 12px; color: #9AA3AD; display: flex; flex-wrap: wrap; gap: 8px 14px"><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="18" height="12" viewBox="0 0 3 2" role="img" aria-label="ES" style="border-radius: 2px; flex-shrink: 0"><rect width="3" height="2" fill="#AA151B"></rect><rect y="0.5" width="3" height="1" fill="#F1BF00"></rect></svg>ES</span><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="18" height="12" viewBox="0 0 9 6" role="img" aria-label="CA" style="border-radius: 2px; flex-shrink: 0"><rect width="9" height="6" fill="#FCDD09"></rect><rect y="0.667" width="9" height="0.667" fill="#DA121A"></rect><rect y="2" width="9" height="0.667" fill="#DA121A"></rect><rect y="3.333" width="9" height="0.667" fill="#DA121A"></rect><rect y="4.667" width="9" height="0.667" fill="#DA121A"></rect></svg>CA</span><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="18" height="12" viewBox="0 0 60 30" role="img" aria-label="EN" style="border-radius: 2px; flex-shrink: 0"><rect width="60" height="30" fill="#012169"></rect><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"></path><path d="M0,0 60,30M60,0 0,30" stroke="#C8102E" stroke-width="2"></path><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"></path><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"></path></svg>EN</span><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="18" height="12" viewBox="0 0 3 2" role="img" aria-label="FR" style="border-radius: 2px; flex-shrink: 0"><rect width="1" height="2" fill="#002395"></rect><rect x="1" width="1" height="2" fill="#fff"></rect><rect x="2" width="1" height="2" fill="#ED2939"></rect></svg>FR</span></figcaption>
+<figcaption style="font-family: 'DM Mono', monospace; font-size: 12px; color: #9AA3AD; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px"><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="18" height="12" viewBox="0 0 3 2" role="img" aria-label="ES" style="border-radius: 2px; flex-shrink: 0"><rect width="3" height="2" fill="#AA151B"></rect><rect y="0.5" width="3" height="1" fill="#F1BF00"></rect></svg>ES</span><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="18" height="12" viewBox="0 0 9 6" role="img" aria-label="CA" style="border-radius: 2px; flex-shrink: 0"><rect width="9" height="6" fill="#FCDD09"></rect><rect y="0.667" width="9" height="0.667" fill="#DA121A"></rect><rect y="2" width="9" height="0.667" fill="#DA121A"></rect><rect y="3.333" width="9" height="0.667" fill="#DA121A"></rect><rect y="4.667" width="9" height="0.667" fill="#DA121A"></rect></svg>CA</span><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="18" height="12" viewBox="0 0 60 30" role="img" aria-label="EN" style="border-radius: 2px; flex-shrink: 0"><rect width="60" height="30" fill="#012169"></rect><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"></path><path d="M0,0 60,30M60,0 0,30" stroke="#C8102E" stroke-width="2"></path><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"></path><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"></path></svg>EN</span><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="18" height="12" viewBox="0 0 3 2" role="img" aria-label="FR" style="border-radius: 2px; flex-shrink: 0"><rect width="1" height="2" fill="#002395"></rect><rect x="1" width="1" height="2" fill="#fff"></rect><rect x="2" width="1" height="2" fill="#ED2939"></rect></svg>FR</span></figcaption>
 </figure>
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
 <span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #4FD1C5; letter-spacing: 0.06em">GAME &amp; GRAPHICS PROGRAMMER — VALENCIA, ES</span>
@@ -105,21 +107,21 @@ a{color:#4FD1C5}a:hover{color:#81E6D9}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 44px 28px">
 <article class="pc" data-cat="cpp">
-<div class="media"><span class="ph">Atlas Engine</span><img class="poster" alt="" data-src="assets/posters/atlas-engine.webp"><video muted loop playsinline preload="none" data-src="assets/clips/atlas-engine.mp4" aria-label="Atlas Engine preview"></video></div>
+<div class="media" data-yt="fWTycWxJSok"><span class="ph">Atlas Engine</span><img class="poster" alt="" data-src="assets/posters/atlas-engine.webp"><video muted loop playsinline preload="none" data-src="assets/clips/atlas-engine.mp4" aria-label="Atlas Engine preview"></video></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Atlas Engine</h3><span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #9AA3AD">2021</span></div>
 <p style="margin: 0; color: #B8C0C8; font-size: 15px; line-height: 1.5">Multithreaded ECS engine with deferred rendering and lighting, SSAO, FXAA, shadow maps, cel shading with outlines, Lua scripting and a real-time editor.</p>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="tag">C++</span><span class="tag">OpenGL</span><span class="tag">Lua</span><span class="tag">ECS</span></div>
 <div style="display: flex; gap: 18px; flex-wrap: wrap"><a class="pl" href="https://www.youtube.com/watch?v=fWTycWxJSok">Video ↗</a></div>
 </article>
 <article class="pc" data-cat="ue">
-<div class="media"><span class="ph">Twin Stones: The Journey of Bukka</span><img class="poster" alt="" data-src="assets/posters/twin-stones.webp"><video muted loop playsinline preload="none" data-src="assets/clips/twin-stones.mp4" aria-label="Twin Stones: The Journey of Bukka preview"></video></div>
+<div class="media" data-yt="sRyspKT6k84"><span class="ph">Twin Stones: The Journey of Bukka</span><img class="poster" alt="" data-src="assets/posters/twin-stones.webp"><video muted loop playsinline preload="none" data-src="assets/clips/twin-stones.mp4" aria-label="Twin Stones: The Journey of Bukka preview"></video></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Twin Stones: The Journey of Bukka</h3><span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #9AA3AD">2021</span></div>
 <p style="margin: 0; color: #B8C0C8; font-size: 15px; line-height: 1.5">Challenging 3D platformer by Oasis Balloon Studio and ESAT, in Early Access on Steam since July 2021.</p>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="tag">UE4</span><span class="tag">PC</span><span class="tag">Steam</span></div>
 <div style="display: flex; gap: 18px; flex-wrap: wrap"><a class="pl" href="https://store.steampowered.com/app/1662690/Twin_Stones_The_Journey_of_Bukka/">Steam ↗</a><a class="pl" href="https://www.youtube.com/watch?v=sRyspKT6k84">Preproduction ↗</a></div>
 </article>
 <article class="pc" data-cat="cpp">
-<div class="media"><span class="ph">Ray Casted Tunnel</span><img class="poster" alt="" data-src="assets/posters/ray-casted-tunnel.webp"><video muted loop playsinline preload="none" data-src="assets/clips/ray-casted-tunnel.mp4" aria-label="Ray Casted Tunnel preview"></video></div>
+<div class="media" data-yt="ZJYjYheFBLI"><span class="ph">Ray Casted Tunnel</span><img class="poster" alt="" data-src="assets/posters/ray-casted-tunnel.webp"><video muted loop playsinline preload="none" data-src="assets/clips/ray-casted-tunnel.mp4" aria-label="Ray Casted Tunnel preview"></video></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Ray Casted Tunnel</h3><span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #9AA3AD">2021</span></div>
 <p style="margin: 0; color: #B8C0C8; font-size: 15px; line-height: 1.5">Real-time ray-cast tunnel in fixed-point math: one ray every 8–16 px, with UVs and lighting interpolated across the tiles.</p>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="tag">C++</span><span class="tag">Fixed-point</span><span class="tag">Optimization</span></div>
@@ -133,7 +135,7 @@ a{color:#4FD1C5}a:hover{color:#81E6D9}
 
 </article>
 <article class="pc" data-cat="unity">
-<div class="media"><span class="ph">Procedural Cave Generator</span><img class="poster" alt="" data-src="assets/posters/cave-generator.webp"><video muted loop playsinline preload="none" data-src="assets/clips/cave-generator.mp4" aria-label="Procedural Cave Generator preview"></video></div>
+<div class="media" data-yt="U0HruShgzgM"><span class="ph">Procedural Cave Generator</span><img class="poster" alt="" data-src="assets/posters/cave-generator.webp"><video muted loop playsinline preload="none" data-src="assets/clips/cave-generator.mp4" aria-label="Procedural Cave Generator preview"></video></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Procedural Cave Generator</h3><span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #9AA3AD">2021</span></div>
 <p style="margin: 0; color: #B8C0C8; font-size: 15px; line-height: 1.5">Cave layouts generated with cellular automata.</p>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Procedural</span></div>
@@ -154,14 +156,14 @@ a{color:#4FD1C5}a:hover{color:#81E6D9}
 
 </article>
 <article class="pc" data-cat="unity">
-<div class="media"><span class="ph">Space Heroes</span><img class="poster" alt="" data-src="assets/posters/space-heroes.webp"><video muted loop playsinline preload="none" data-src="assets/clips/space-heroes.mp4" aria-label="Space Heroes preview"></video></div>
+<div class="media" data-yt="n-TToqhNA20"><span class="ph">Space Heroes</span><img class="poster" alt="" data-src="assets/posters/space-heroes.webp"><video muted loop playsinline preload="none" data-src="assets/clips/space-heroes.mp4" aria-label="Space Heroes preview"></video></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Space Heroes</h3><span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #9AA3AD">2020</span></div>
 <p style="margin: 0; color: #B8C0C8; font-size: 15px; line-height: 1.5">2D survival space shooter published on Google Play, with ads, sound and particles.</p>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="tag">Unity</span><span class="tag">Android</span><span class="tag">Published</span></div>
 <div style="display: flex; gap: 18px; flex-wrap: wrap"><a class="pl" href="https://www.youtube.com/watch?v=n-TToqhNA20">Video ↗</a></div>
 </article>
 <article class="pc" data-cat="unity">
-<div class="media"><span class="ph">Puzzle Game</span><img class="poster" alt="" data-src="assets/posters/puzzle-game.webp"><video muted loop playsinline preload="none" data-src="assets/clips/puzzle-game.mp4" aria-label="Puzzle Game preview"></video></div>
+<div class="media" data-yt="HdlSWaipIRg"><span class="ph">Puzzle Game</span><img class="poster" alt="" data-src="assets/posters/puzzle-game.webp"><video muted loop playsinline preload="none" data-src="assets/clips/puzzle-game.mp4" aria-label="Puzzle Game preview"></video></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Puzzle Game</h3><span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #9AA3AD">2020</span></div>
 <p style="margin: 0; color: #B8C0C8; font-size: 15px; line-height: 1.5">First-person puzzles in the style of The Witness, built in one weekend with architects and artists at ESAT.</p>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="tag">Unity</span><span class="tag">Outline shader</span><span class="tag">1 weekend</span></div>
@@ -175,7 +177,7 @@ a{color:#4FD1C5}a:hover{color:#81E6D9}
 
 </article>
 <article class="pc" data-cat="unity">
-<div class="media"><span class="ph">Joysticks Game</span><img class="poster" alt="" data-src="assets/posters/joysticks-game.webp"><video muted loop playsinline preload="none" data-src="assets/clips/joysticks-game.mp4" aria-label="Joysticks Game preview"></video></div>
+<div class="media" data-yt="j-vW2oAqikQ"><span class="ph">Joysticks Game</span><img class="poster" alt="" data-src="assets/posters/joysticks-game.webp"><video muted loop playsinline preload="none" data-src="assets/clips/joysticks-game.mp4" aria-label="Joysticks Game preview"></video></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Joysticks Game</h3><span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #9AA3AD">2020</span></div>
 <p style="margin: 0; color: #B8C0C8; font-size: 15px; line-height: 1.5">University platformer played only with the two joysticks: one moves, the other jumps.</p>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="tag">Unity</span><span class="tag">Controls</span></div>
@@ -189,14 +191,14 @@ a{color:#4FD1C5}a:hover{color:#81E6D9}
 
 </article>
 <article class="pc" data-cat="unity">
-<div class="media"><span class="ph">Super Crate Box Clone</span><img class="poster" alt="" data-src="assets/posters/super-crate-box-clone.webp"><video muted loop playsinline preload="none" data-src="assets/clips/super-crate-box-clone.mp4" aria-label="Super Crate Box Clone preview"></video></div>
+<div class="media" data-yt="1mHCsRRL7q0"><span class="ph">Super Crate Box Clone</span><img class="poster" alt="" data-src="assets/posters/super-crate-box-clone.webp"><video muted loop playsinline preload="none" data-src="assets/clips/super-crate-box-clone.mp4" aria-label="Super Crate Box Clone preview"></video></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Super Crate Box Clone</h3><span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #9AA3AD">2019</span></div>
 <p style="margin: 0; color: #B8C0C8; font-size: 15px; line-height: 1.5">University prototype recreating all the main mechanics of Super Crate Box.</p>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="tag">Unity</span><span class="tag">C#</span></div>
 <div style="display: flex; gap: 18px; flex-wrap: wrap"><a class="pl" href="https://www.youtube.com/watch?v=1mHCsRRL7q0">Video ↗</a></div>
 </article>
 <article class="pc" data-cat="unity">
-<div class="media"><span class="ph">Structur</span><img class="poster" alt="" data-src="assets/posters/structur.webp"><video muted loop playsinline preload="none" data-src="assets/clips/structur.mp4" aria-label="Structur preview"></video></div>
+<div class="media" data-yt="hy4wdT7TcMY"><span class="ph">Structur</span><img class="poster" alt="" data-src="assets/posters/structur.webp"><video muted loop playsinline preload="none" data-src="assets/clips/structur.mp4" aria-label="Structur preview"></video></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Structur</h3><span style="font-family: 'DM Mono', monospace; font-size: 13px; color: #9AA3AD">2018</span></div>
 <p style="margin: 0; color: #B8C0C8; font-size: 15px; line-height: 1.5">Android game: build a physics-based tower to reach the target height.</p>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="tag">Unity</span><span class="tag">Android</span><span class="tag">Physics</span></div>
@@ -458,26 +460,48 @@ class Component extends DCLogic {
     });
   });
 
-  // posters + looping clips: load lazily, play only while on screen
+  // posters + looping previews: a local clip (assets/clips/<slug>.mp4) if there is one,
+  // otherwise the project's YouTube video, muted and looping. Loaded lazily, only while on screen.
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ytOn(m) {
+    var id = m.getAttribute('data-yt');
+    if (!id || reduce || !m._vis || m.querySelector('iframe')) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&disablekb=1&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&fs=0';
+    f.title = (m.querySelector('.ph') || {}).textContent + ' video preview';
+    f.setAttribute('allow', 'autoplay; encrypted-media');
+    f.setAttribute('tabindex', '-1');
+    f.className = 'yt';
+    f.addEventListener('load', function () { setTimeout(function () { f.classList.add('ready'); }, 900); });
+    m.appendChild(f);
+  }
+  function ytOff(m) { var f = m.querySelector('iframe'); if (f) f.remove(); }
   document.querySelectorAll('.media').forEach(function (m) {
-    var img = m.querySelector('img'), vid = m.querySelector('video');
+    var img = m.querySelector('img'), vid = m.querySelector('video'), id = m.getAttribute('data-yt');
     img.addEventListener('load', function () { img.classList.add('ready'); });
-    img.addEventListener('error', function () { img.remove(); });
+    img.addEventListener('error', function () {
+      if (id && img.src.indexOf('ytimg.com') < 0) img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+      else img.remove();
+    });
     vid.addEventListener('loadeddata', function () { vid.classList.add('ready'); });
-    vid.addEventListener('error', function () { vid.dataset.missing = '1'; }, true);
+    vid.addEventListener('error', function () { vid.dataset.missing = '1'; vid.remove(); ytOn(m); });
   });
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       var m = e.target, img = m.querySelector('img'), vid = m.querySelector('video');
+      m._vis = e.isIntersecting;
       if (e.isIntersecting) {
         if (img && !img.src) img.src = img.getAttribute('data-src');
-        if (reduce || !vid || vid.dataset.missing) return;
-        if (!vid.src) { vid.src = vid.getAttribute('data-src'); vid.onerror = function () { vid.dataset.missing = '1'; }; }
+        if (reduce) return;
+        if (!vid) { ytOn(m); return; }
+        if (!vid.src) vid.src = vid.getAttribute('data-src');
         var p = vid.play(); if (p && p.catch) p.catch(function () {});
-      } else if (vid && !vid.paused) { vid.pause(); }
+      } else {
+        if (vid && !vid.paused) vid.pause();
+        ytOff(m);
+      }
     });
-  }, { rootMargin: '200px 0px' });
+  }, { rootMargin: '100px 0px' });
   document.querySelectorAll('.media').forEach(function (m) { io.observe(m); });
 })();
 
